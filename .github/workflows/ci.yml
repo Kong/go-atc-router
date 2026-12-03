@@ -10,6 +10,8 @@ jobs:
   build-native:
     name: Build ${{ matrix.variant }}
     if: github.event_name == 'pull_request'
+    env:
+      RUSTUP_TOOLCHAIN: stable
     strategy:
       matrix:
         include:
@@ -42,7 +44,7 @@ jobs:
           
             echo "${CARGO_HOME:-$HOME/.cargo}/bin" >> $GITHUB_PATH
           fi
-      - name: rustup toolchain install ${{ inputs.toolchain }}
+      - name: Install stable Rust
         shell: bash
         run: |
           rustup toolchain install stable --profile minimal --no-self-update
@@ -52,7 +54,7 @@ jobs:
       - name: Print installed versions
         id: versions
         shell: bash
-        working-directory: .
+        working-directory: atc-router
         run: |
           rustc --version --verbose
           cargo --version --verbose
