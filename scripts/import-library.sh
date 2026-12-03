@@ -29,6 +29,6 @@ dest_dir="${repo_root}/libatc_router_vendor"
 dest="${dest_dir}/libatc_router_${variant}.a"
 
 mkdir -p "${dest_dir}"
-cp "${src}" "${dest}"
+"${repo_root}/scripts/copy-static-library.sh" "${src}" "${dest}" "${variant}"
 
 echo "imported ${src} -> ${dest}"

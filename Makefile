@@ -14,8 +14,8 @@ clean:
 
 build-deps:
 	@ATC_ROUTER_SRC="$$(./scripts/find-atc-router-src.sh)"; \
-		$(MAKE) -C "$${ATC_ROUTER_SRC}" clean build; \
-		cp "$${ATC_ROUTER_SRC}"/target/release/libatc_router.a ./libatc_router_${ARCH}.a
+		$(MAKE) -C "$${ATC_ROUTER_SRC}" clean build && \
+		./scripts/copy-static-library.sh "$${ATC_ROUTER_SRC}"/target/release/libatc_router.a ./libatc_router_${ARCH}.a
 
 test:
 	go test -failfast -count 1 -p 1 -timeout 15m ./...
