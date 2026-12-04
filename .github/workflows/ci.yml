@@ -10,6 +10,8 @@ jobs:
   build-native:
     name: Build ${{ matrix.variant }}
     if: github.event_name == 'pull_request'
+    env:
+      RUSTUP_TOOLCHAIN: stable
     strategy:
       matrix:
         include:
@@ -42,14 +44,17 @@ jobs:
           
             echo "${CARGO_HOME:-$HOME/.cargo}/bin" >> $GITHUB_PATH
           fi
-      - name: rustup toolchain install ${{ inputs.toolchain }}
+      - name: Install stable Rust
         shell: bash
         run: |
           rustup toolchain install stable --profile minimal --no-self-update
+      - name: Install LLVM archive tools
+        if: runner.os == 'macOS'
+        run: rustup component add llvm-tools
       - name: Print installed versions
         id: versions
         shell: bash
-        working-directory: .
+        working-directory: atc-router
         run: |
           rustc --version --verbose
           cargo --version --verbose
@@ -58,6 +63,12 @@ jobs:
         env:
           ATC_ROUTER_VARIANT: ${{ matrix.variant }}
         run: ./scripts/build-host-library.sh
+      - name: Set up Go
+        uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version: '1.27.4'
+      - name: Test native archive
+        run: make test
       - name: Stage native artifact
         run: |
           mkdir -p dist/${{ matrix.variant }}

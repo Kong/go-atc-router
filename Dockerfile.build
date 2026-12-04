@@ -1,5 +1,7 @@
 FROM rust:1.92-alpine3.20 AS atc-router
 
+ENV RUSTUP_TOOLCHAIN=${RUST_VERSION}
+
 ADD . .
 
 ARG ARTIFACT_NAME=libatc_router-snapshot-alpine3.20.tar.gz
