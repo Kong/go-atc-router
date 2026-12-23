@@ -1,6 +1,8 @@
 module github.com/kong/go-atc-router
 
-go 1.22.1
+go 1.26.0
+
+toolchain go1.26.12
 
 require (
 	github.com/google/uuid v1.3.0
