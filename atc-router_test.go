@@ -49,6 +49,10 @@ func get_fields(atc string) ([]string, error) {
 func Test_Verify(t *testing.T) {
 	require.NoError(t, verify("tcp.port == 1"))
 	require.Error(t, verify("bad.var == 9"))
+
+	err := verify("bad%d.var == 9")
+	require.Error(t, err)
+	require.Contains(t, err.Error(), "bad%d.var")
 }
 
 func Test_GetFields(t *testing.T) {

@@ -6,7 +6,7 @@ package goatcrouter
 import "C"
 
 import (
-	"fmt"
+	"errors"
 	"runtime"
 	"slices"
 	"unsafe"
@@ -90,7 +90,7 @@ func (r *Router) AddMatcher(priority int, id uuid.UUID, atc string) error {
 
 	ok := C.router_add_matcher(r.r, C.ulong(priority), (*C.schar)(idC), (*C.schar)(atcC), &errBuf[0], &errLen)
 	if !ok {
-		return fmt.Errorf(string(errBuf[:errLen]))
+		return errors.New(string(errBuf[:errLen]))
 	}
 	return nil
 }
